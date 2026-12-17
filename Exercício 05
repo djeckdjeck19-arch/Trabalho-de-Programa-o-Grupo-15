@@ -1,0 +1,39 @@
+estado_atual = input("Digite o estado atual (VERDE, AMARELO, VERMELHO): ").upper()
+fluxo = input("Digite o fluxo de veículos (BAIXO, ALTO): ").upper()
+emergencia = input("Existe veículo de emergência? (True/False): ").capitalize()
+
+emergencia = emergencia == "True"
+
+match (estado_atual, fluxo, emergencia):
+
+    case (_, _, True):
+        proximo_estado = "VERDE"
+        duracao = 30
+
+    case ("VERDE", "BAIXO", False):
+        proximo_estado = "VERDE"
+        duracao = 30
+
+    case ("VERDE", "ALTO", False):
+        proximo_estado = "AMARELO"
+        duracao = 5
+
+    case ("AMARELO", _, False):
+        proximo_estado = "VERMELHO"
+        duracao = 30
+
+    case ("VERMELHO", "BAIXO", False):
+        proximo_estado = "VERDE"
+        duracao = 30
+
+    case ("VERMELHO", "ALTO", False):
+        proximo_estado = "VERDE"
+        duracao = 45
+
+    case _:
+        proximo_estado = "ESTADO INVÁLIDO"
+        duracao = 0
+
+print("\n--- RESULTADO DO SEMÁFORO ---")
+print("Próximo estado:", proximo_estado)
+print("Tempo de duração:", duracao, "segundos")
